@@ -9,7 +9,7 @@ function Navigation() {
 
     return (
         <NavigationMenu
-            className="flex items-center justify-between !w-screen max-w-full px-16 py-5 border-b-[0.5px] border-border/30">
+            className="flex items-center justify-between max-h-5 !w-screen max-w-full px-7 py-10 border-b-[0.5px] border-border/30">
             <NavigationMenuLink
                 onClick={() => navigate("/")}
                 className="text-accent-bright cursor-pointer transition-colors px-1 focus-visible:ring-1 text-lg font-semibold">

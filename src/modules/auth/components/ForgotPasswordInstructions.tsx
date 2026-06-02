@@ -10,7 +10,7 @@ const RESET_PASSWORD_INSTRUCTIONS = [
 
 export default function ForgotPasswordInstructions() {
     return (
-        <div className="flex flex-col justify-between p-10 bg-[#13101c] border-r border-purple-900/20">
+        <div className="flex flex-col justify-between p-10 bg-raised rounded-lg ">
 
             {/* Body */}
             <div className="flex flex-col justify-center">

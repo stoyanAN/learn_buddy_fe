@@ -1,10 +1,13 @@
+import {AUTH_REQUEST_KEYS} from "@/modules/auth/constants/auth-request-keys.const.ts";
+
 const AUTH_BASE_URL = '/auth';
 
 export const AUTH_API = {
-    SIGN_IN: `${AUTH_BASE_URL}/sign-in`,
-    REFRESH: `${AUTH_BASE_URL}/refresh`,
-    LOGOUT: `${AUTH_BASE_URL}/logout`,
-    SIGN_UP: `${AUTH_BASE_URL}/sign-up`,
-    RESET_PASSWORD: `${AUTH_BASE_URL}/reset-password`,
-    FORGOT_PASSWORD: `${AUTH_BASE_URL}/forgot-password`,
+    SIGN_IN: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.SIGN_IN}`,
+    REFRESH: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.REFRESH}`,
+    LOGOUT: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.LOGOUT}`,
+    SIGN_UP: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.SIGN_UP}`,
+    RESET_PASSWORD: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.RESET_PASSWORD}`,
+    FORGOT_PASSWORD: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.FORGOT_PASSWORD}`,
+    VERIFY_RESET_TOKEN: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.VERIFY_RESET_TOKEN}`,
 } as const;
