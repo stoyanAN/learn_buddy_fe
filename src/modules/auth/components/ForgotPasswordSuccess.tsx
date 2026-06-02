@@ -12,7 +12,6 @@ interface ResendPasswordResetEmailProps {
     email: string;
 }
 
-
 export default function ForgotPasswordSuccess({email}: ResendPasswordResetEmailProps) {
     const setTimerSeconds = useAuthStore((store) => store.setResendEmailTimer);
     const timerSeconds = useAuthStore((store) => store.resendEmailTimer);

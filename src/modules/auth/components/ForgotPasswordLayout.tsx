@@ -26,7 +26,7 @@ export default function ForgotPasswordLayout() {
         <Carousel
             className="w-full"
             setApi={setApi}
-            opts={{watchDrag: false}}  // 👈 why disable drag?
+            opts={{watchDrag: false}}
         >
             <CarouselContent>
 
