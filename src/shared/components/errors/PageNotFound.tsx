@@ -8,13 +8,14 @@ function PageNotFound() {
         <div className="min-h-screen bg-base flex flex-col">
 
             {/* Nav */}
-            <nav className="bg-surface/95 border-b border-border/20 px-6 py-3 flex items-center justify-between">
-                <span
+            <nav
+                className="flex items-center justify-between max-h-5 !w-screen max-w-full px-7 py-10 border-b-[0.5px] border-border/30">
+                <div
                     onClick={() => navigate("/")}
-                    className="text-accent-bright cursor-pointer transition-colors px-1 focus-visible:ring-1 text-lg font-semibold flex gap-2">
+                    className="flex  items-center gap-1.5 text-accent-bright cursor-pointer transition-colors px-1 focus-visible:ring-1 text-lg font-semibold">
                     <img width={32} height={32} src={logo} alt="Learn Buddy logo"/>
-                Learn Buddy
-                    </span>
+                    <span>Learn Buddy</span>
+                </div>
             </nav>
 
             {/* Body */}

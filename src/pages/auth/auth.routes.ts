@@ -1,6 +1,8 @@
 import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import type {RouteObject} from "react-router";
+import {resetPasswordLoader} from "@/modules/auth/loaders/reset-password.loader.ts";
 
-export const authRoutes = [
+export const authRoutes: RouteObject[] = [
     {
         path: AUTH_PATHS.SIGN_IN,
         lazy: {
@@ -18,5 +20,29 @@ export const authRoutes = [
         lazy: {
             Component: async () => (await import('@/modules/auth/components/ForgotPasswordLayout.tsx')).default
         }
+    },
+    {
+        path: AUTH_PATHS.RESET_PASSWORD,
+        children: [
+            {
+                index: true,
+                loader: resetPasswordLoader,
+                lazy: {
+                    Component: async () => (await import('@/modules/auth/components/ResetPasswordForm.tsx')).default
+                }
+            },
+            {
+                path: AUTH_PATHS.EXPIRED_PASSWORD_RESET_TOKEN,
+                lazy: {
+                    Component: async () => (await import('@/modules/auth/components/ExpiredResetPasswordToken.tsx')).default
+                }
+            },
+            {
+                path: AUTH_PATHS.RESET_PASSWORD_SUCCESS,
+                lazy: {
+                    Component: async () => (await import('@/modules/auth/components/ResetPasswordSuccess.tsx')).default
+                }
+            }
+        ]
     }
 ];

@@ -6,17 +6,20 @@ import {persist} from "zustand/middleware";
 interface AuthState {
     user: User | null;
     token: string | null;
+    resendEmailTimer: number;
 
     // derived — no need to store this separately
     isAuthenticated: boolean; // 👈 how would you derive this from user/token?
 
     setAuth: (user: User, token: string) => void;
     clearAuth: () => void;
+    setResendEmailTimer: (seconds: number) => void;
 }
 
 const initialState = {
     user: null,
     token: null,
+    resendEmailTimer: 0,
 };
 
 export const useAuthStore = create<AuthState>()(
@@ -36,6 +39,7 @@ export const useAuthStore = create<AuthState>()(
             clearAuth: () => set({
                 ...initialState
             }),
+            setResendEmailTimer: (seconds: number) => set({resendEmailTimer: seconds}),
         }),
         {
             name: JWT_KEY,// 👈 localStorage key for persistence

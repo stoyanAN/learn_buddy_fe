@@ -6,7 +6,7 @@ function AuthLayout() {
     return (
         <div className="min-h-screen flex flex-col">
             <Navigation/>
-            <main className="flex-1 flex items-center justify-center py-16">
+            <main className="flex-1 flex items-center justify-center py-10">
                 <Outlet/>
             </main>
             <Footer/>
