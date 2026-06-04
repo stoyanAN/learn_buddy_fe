@@ -46,7 +46,7 @@ export default function ResetPasswordForm() {
   </span>
         </div>
 
-        <form id="signup-form" onSubmit={handleSubmit(handlePasswordReset)}>
+        <form id="reset-password-form" onSubmit={handleSubmit(handlePasswordReset)}>
             <FieldGroup>
                 <FormInputField
                     id="password-field"
@@ -68,7 +68,7 @@ export default function ResetPasswordForm() {
                     icon={LockIcon}
                 />
             </FieldGroup>
-            <Button type="submit" form="login-form" aria-label="Submit"
+            <Button type="submit" form="reset-password-form" aria-label="Submit"
                     className="w-full rounded-sm
                     disabled:pointer-events-auto
     bg-accent hover:bg-accent-bright active:bg-accent-dim

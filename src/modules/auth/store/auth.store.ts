@@ -32,7 +32,7 @@ export const useAuthStore = create<AuthState>()(
 
             // actions
             setAuth: (user, token) => set({
-                ...user,
+                user,
                 token
             }),
 

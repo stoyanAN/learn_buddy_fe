@@ -7,7 +7,7 @@ import {DASHBOARD_PATHS} from "@/pages/dashboard/paths.ts";
 import {AUTH_REQUEST_KEYS} from "@/modules/auth/constants/auth-request-keys.const.ts";
 import {useAuthStore} from "@/modules/auth/store/auth.store.ts";
 
-export function useLogin() {
+export function useSignIn() {
     const navigate = useNavigate();
     const setAuth = useAuthStore((state) => state.setAuth);
 
@@ -17,7 +17,7 @@ export function useLogin() {
         mutationFn: authService.signIn,
         onSuccess: ({accessToken, user}) => {
             setAuth(user, accessToken);
-            navigate(DASHBOARD_PATHS.ROOT);
+            navigate(`/${DASHBOARD_PATHS.ROOT}`);
         },
         onError: (error: AxiosError) => {
             if (error.status === 401) {

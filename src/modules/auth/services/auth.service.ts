@@ -14,8 +14,9 @@ export const authService = {
     resetPassword: (payload: {
         password: string;
         token: string
-    }): Promise<User> => api.post(`${AUTH_API.RESET_PASSWORD}?token=${payload.token}`, {...payload}).then(res => res.data),
+    }): Promise<User> => api.post(`${AUTH_API.RESET_PASSWORD}?token=${payload.token}`, {password: payload.password}).then(res => res.data),
     verifyResetToken: (token: string): Promise<{
         valid: boolean
     }> => api.get(`${AUTH_API.VERIFY_RESET_TOKEN}?token=${token}`).then(res => res.data),
+    logout: (): Promise<void> => api.post(`${AUTH_API.LOGOUT}`).then(res => res.data),
 } as const;

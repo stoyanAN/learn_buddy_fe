@@ -1,8 +1,8 @@
-import {createBrowserRouter} from "react-router";
+import {type RouteObject} from "react-router";
 
-export const dashboardRoutes = createBrowserRouter([
+export const dashboardRoutes: RouteObject[] = [
     // {
     //     index: true,
     //     Component: SignInForm
     // },
-]);
+];

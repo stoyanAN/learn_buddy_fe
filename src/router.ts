@@ -4,6 +4,9 @@ import AuthLayout from "@/modules/auth/components/AuthLayout.tsx";
 import {authRoutes} from "@/pages/auth/auth.routes.ts";
 import {MAIN_PATHS} from "@/shared/constants/main-paths.const.ts";
 import PageNotFound from "@/shared/components/errors/PageNotFound.tsx";
+import DashboardLayout from "@/modules/dashboard/components/DashboardLayout.tsx";
+import {dashboardRoutes} from "@/pages/dashboard/dashboard.routes.ts";
+import {authLoader} from "@/shared/loaders/auth.loader.ts";
 
 export const rootRouter = createBrowserRouter([
     {
@@ -15,6 +18,14 @@ export const rootRouter = createBrowserRouter([
         Component: AuthLayout,
         children: [
             ...authRoutes
+        ]
+    },
+    {
+        path: MAIN_PATHS.DASHBOARD,
+        Component: DashboardLayout,
+        loader: authLoader,
+        children: [
+            ...dashboardRoutes
         ]
     },
     {path: '*', Component: PageNotFound}

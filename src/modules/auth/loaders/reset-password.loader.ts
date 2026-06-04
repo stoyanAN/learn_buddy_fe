@@ -4,7 +4,6 @@ import {authService} from "@/modules/auth/services/auth.service.ts";
 
 export async function resetPasswordLoader({request}: { request: Request }) {
     const url = new URL(request.url)
-    console.log(url, ' loader url ');
     const token = url.searchParams.get('token')
 
     // no token in URL at all

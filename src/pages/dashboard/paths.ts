@@ -1,3 +1,10 @@
 export const DASHBOARD_PATHS = {
-    ROOT: '/dashboard',
-}
+    ROOT: 'dashboard',
+    LIBRARY: 'library',
+    SESSIONS: 'sessions',
+    QUESTIONS: 'questions',
+    ANALYTICS: 'analytics',
+    NOTES: 'notes',
+    PROFILE: 'profile',
+    SETTINGS: 'settings',
+} as const;

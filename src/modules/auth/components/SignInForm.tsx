@@ -5,7 +5,7 @@ import {FieldGroup} from "@/components/ui/field.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {LockIcon, Mail} from "lucide-react";
 import {Spinner} from "@/components/ui/spinner.tsx";
-import {useLogin} from "@/modules/auth/hooks/useLogin.ts";
+import {useSignIn} from "@/modules/auth/hooks/useSignIn.ts";
 import {Separator} from "@/components/ui/separator.tsx";
 import {FormInputField} from "@/shared/components/FormInputField.tsx";
 import {Link, useNavigate} from "react-router";
@@ -13,7 +13,7 @@ import {AUTH_PATHS} from "@/pages/auth/paths.ts";
 
 function SignInForm() {
     const navigate = useNavigate();
-    const logUserIn = useLogin();
+    const logUserIn = useSignIn();
     const {register, formState: {errors, isValid}, reset, handleSubmit} = useForm<SignInSchemaType>({
         resolver: zodResolver(signInSchema), defaultValues: {
             email: '',
@@ -55,10 +55,6 @@ function SignInForm() {
                     placeholder="Enter your password"
                     icon={LockIcon}
                     labelAction={
-                        // <Button variant="link"
-                        //         onClick={() => console.log('it is working')}
-                        //         className="text-accent hover:text-accent-bright cursor-pointer transition-colors px-1 text-xs focus-visible:ring-1">Forgot
-                        //     password?</Button>
                         <Link
                             className="text-accent hover:text-accent-bright cursor-pointer transition-colors px-1 text-xs focus-visible:ring-1"
                             to={{
