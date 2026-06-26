@@ -18,7 +18,7 @@ export default function CarouselNextCustom({
             variant={variant}
             size={size}
             className={cn(
-                "absolute touch-manipulation rounded-full h-10 w-10 cursor-pointer",
+                "absolute touch-manipulation rounded-full h-10 w-10",
                 orientation === "horizontal"
                     ? "top-1/2 -right-12 -translate-y-1/2"
                     : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

@@ -2,7 +2,7 @@ import {AUTH_REQUEST_KEYS} from "@/modules/auth/constants/auth-request-keys.cons
 
 const AUTH_BASE_URL = '/auth';
 
-export const AUTH_API = {
+export const AUTH_API_URL = {
     SIGN_IN: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.SIGN_IN}`,
     REFRESH: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.REFRESH}`,
     LOGOUT: `${AUTH_BASE_URL}/${AUTH_REQUEST_KEYS.LOGOUT}`,

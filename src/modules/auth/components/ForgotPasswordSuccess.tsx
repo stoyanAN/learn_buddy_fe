@@ -1,6 +1,6 @@
 import {Mail} from "lucide-react";
 import {Link} from "react-router";
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 import {useForgotPassword} from "@/modules/auth/hooks/useForgotPassword.ts";
 import {Button} from "@/components/ui/button.tsx";
 import {useEffect} from "react";
@@ -55,13 +55,13 @@ export default function ForgotPasswordSuccess({email}: ResendPasswordResetEmailP
 
         <section className="mt-10">
             <Button variant="outline"
-                    className="text-accent-bright hover:text-text-accent font-medium cursor-pointer rounded-lg w-full border-accent-dim hover:border-border hover:bg-raised"
+                    className="text-accent-bright hover:text-text-accent font-medium rounded-lg w-full border-accent-dim hover:border-border hover:bg-raised"
                     onClick={handleReSendPasswordResetEmail}>
                 Resend email
             </Button>
             <Button variant="outline"
                     className="w-full mt-5 rounded-sm border-border/20 text-text-secondary hover:text-text-primary hover:bg-accent/15">
-                <Link to={{pathname: `../${AUTH_PATHS.SIGN_IN}`}} className="w-full">← Back to sign in</Link>
+                <Link to={{pathname: `../${AUTH_NAVIGATION_PATHS.SIGN_IN}`}} className="w-full">← Back to sign in</Link>
             </Button>
         </section>
     </div>

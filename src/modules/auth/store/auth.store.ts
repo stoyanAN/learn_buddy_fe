@@ -46,7 +46,8 @@ export const useAuthStore = create<AuthState>()(
             partialize: (state) => ({
                 // 👈 which parts of state should persist?
                 // hint: should the whole state persist or just some fields?
-                token: state.token
+                token: state.token,
+                user: state.user,
             })
         }
     )

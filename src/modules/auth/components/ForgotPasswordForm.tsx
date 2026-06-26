@@ -1,4 +1,4 @@
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 import {Link} from "react-router";
 import {Info, Mail} from "lucide-react";
 import {useForgotPassword} from "@/modules/auth/hooks/useForgotPassword.ts";
@@ -94,8 +94,9 @@ export default function ForgotPasswordForm({setSubmittedEmail}: ForgotPasswordFo
                 </div>
 
                 <Button variant="outline"
-                        className="w-full mt-5 rounded-sm border-border/20 text-text-secondary hover:text-text-primary hover:bg-accent/15 cursor-pointer">
-                    <Link to={{pathname: `../${AUTH_PATHS.SIGN_IN}`}} className="w-full">← Back to sign in</Link>
+                        className="w-full mt-5 rounded-sm border-border/20 text-text-secondary hover:text-text-primary hover:bg-accent/15">
+                    <Link to={{pathname: `../${AUTH_NAVIGATION_PATHS.SIGN_IN}`}} className="w-full">← Back to sign
+                        in</Link>
                 </Button>
             </section>
         </div>

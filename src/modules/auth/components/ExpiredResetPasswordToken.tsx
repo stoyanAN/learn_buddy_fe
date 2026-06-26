@@ -1,7 +1,7 @@
 import {Button} from "@/components/ui/button.tsx";
 import {Link} from "react-router";
 import {ShieldX} from "lucide-react";
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 
 export default function ExpiredResetPasswordToken() {
     return <div className="flex items-center justify-center p-10 bg-base">
@@ -27,10 +27,10 @@ export default function ExpiredResetPasswordToken() {
             </p>
 
             <Button className="w-full">
-                <Link to={`../${AUTH_PATHS.FORGOT_PASSWORD}`}>Request a new link</Link>
+                <Link to={`../${AUTH_NAVIGATION_PATHS.FORGOT_PASSWORD}`}>Request a new link</Link>
             </Button>
 
-            <Link to={`../${AUTH_PATHS.SIGN_IN}`}
+            <Link to={`../${AUTH_NAVIGATION_PATHS.SIGN_IN}`}
                   className="block text-sm text-accent-bright hover:text-accent-glow mt-3">
                 ← Back to sign in
             </Link>

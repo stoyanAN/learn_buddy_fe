@@ -1,5 +1,5 @@
 import {Activity, FileText, HelpCircle, LayoutDashboard, LogOut, PenLine, Search, Settings, User} from "lucide-react";
-import {DASHBOARD_PATHS} from "@/pages/dashboard/paths.ts";
+import {DASHBOARD_NAVIGATION_PATHS} from "@/pages/dashboard/paths.ts";
 import {useAuthStore} from "@/modules/auth/store/auth.store.ts";
 import {NavLink} from "react-router";
 import {useLogout} from "@/modules/auth/hooks/useLogout.ts";
@@ -9,24 +9,24 @@ const MENU = [
     {
         label: 'Menu',
         items: [
-            {icon: LayoutDashboard, label: 'Dashboard', path: DASHBOARD_PATHS.ROOT, badge: null},
-            {icon: FileText, label: 'My PDFs', path: DASHBOARD_PATHS.LIBRARY, badge: 7},
-            {icon: Search, label: 'Study sessions', path: DASHBOARD_PATHS.SESSIONS, badge: null},
-            {icon: HelpCircle, label: 'Questions', path: DASHBOARD_PATHS.QUESTIONS, badge: 24},
+            {icon: LayoutDashboard, label: 'Dashboard', path: DASHBOARD_NAVIGATION_PATHS.ROOT, badge: null},
+            {icon: FileText, label: 'My Files', path: DASHBOARD_NAVIGATION_PATHS.LIBRARY, badge: 7},
+            {icon: Search, label: 'Study sessions', path: DASHBOARD_NAVIGATION_PATHS.SESSIONS, badge: null},
+            {icon: HelpCircle, label: 'Questions', path: DASHBOARD_NAVIGATION_PATHS.QUESTIONS, badge: 24},
         ]
     },
     {
         label: 'Insights',
         items: [
-            {icon: Activity, label: 'Analytics', path: DASHBOARD_PATHS.ANALYTICS, badge: null},
-            {icon: PenLine, label: 'Notes', path: DASHBOARD_PATHS.NOTES, badge: null},
+            {icon: Activity, label: 'Analytics', path: DASHBOARD_NAVIGATION_PATHS.ANALYTICS, badge: null},
+            {icon: PenLine, label: 'Notes', path: DASHBOARD_NAVIGATION_PATHS.NOTES, badge: null},
         ]
     },
     {
         label: 'Account',
         items: [
-            {icon: User, label: 'Profile', path: DASHBOARD_PATHS.PROFILE, badge: null},
-            {icon: Settings, label: 'Settings', path: DASHBOARD_PATHS.SETTINGS, badge: null},
+            {icon: User, label: 'Profile', path: DASHBOARD_NAVIGATION_PATHS.PROFILE, badge: null},
+            {icon: Settings, label: 'Settings', path: DASHBOARD_NAVIGATION_PATHS.SETTINGS, badge: null},
         ]
     },
 ]
@@ -98,7 +98,7 @@ export function Sidebar() {
                 </div>
                 <button
                     onClick={() => logoutUser.mutate()}
-                    className="text-muted hover:text-primary transition-colors cursor-pointer"
+                    className="text-muted hover:text-primary transition-colors"
                     title="Sign out"
                 >
                     <LogOut className="w-4 h-4" strokeWidth={1.8}/>

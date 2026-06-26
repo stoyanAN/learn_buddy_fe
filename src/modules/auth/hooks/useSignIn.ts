@@ -3,7 +3,7 @@ import {useMutation} from "@tanstack/react-query";
 import {toast} from "sonner";
 import type {AxiosError} from "axios";
 import {authService} from "@/modules/auth/services/auth.service.ts";
-import {DASHBOARD_PATHS} from "@/pages/dashboard/paths.ts";
+import {DASHBOARD_NAVIGATION_PATHS} from "@/pages/dashboard/paths.ts";
 import {AUTH_REQUEST_KEYS} from "@/modules/auth/constants/auth-request-keys.const.ts";
 import {useAuthStore} from "@/modules/auth/store/auth.store.ts";
 
@@ -17,7 +17,7 @@ export function useSignIn() {
         mutationFn: authService.signIn,
         onSuccess: ({accessToken, user}) => {
             setAuth(user, accessToken);
-            navigate(`/${DASHBOARD_PATHS.ROOT}`);
+            navigate(`/${DASHBOARD_NAVIGATION_PATHS.ROOT}`);
         },
         onError: (error: AxiosError) => {
             if (error.status === 401) {

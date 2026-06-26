@@ -8,7 +8,7 @@ import {FormInputField} from "@/shared/components/FormInputField.tsx";
 import {Spinner} from "@/components/ui/spinner.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 
 export default function ResetPasswordForm() {
     const navigate = useNavigate();
@@ -24,7 +24,7 @@ export default function ResetPasswordForm() {
     const handlePasswordReset = (data: ResetPasswordSchemaType) => {
         resetPassword.mutate({password: data.password, token: searchParams.get('token') || ''}, {
             onSuccess: () => {
-                navigate(AUTH_PATHS.RESET_PASSWORD_SUCCESS);
+                navigate(AUTH_NAVIGATION_PATHS.RESET_PASSWORD_SUCCESS);
             },
             onError: () => {
                 reset()
@@ -72,7 +72,7 @@ export default function ResetPasswordForm() {
                     className="w-full rounded-sm
                     disabled:pointer-events-auto
     bg-accent hover:bg-accent-bright active:bg-accent-dim
-    text-white text-sm font-medium border-none cursor-pointer
+    text-white text-sm font-medium border-none
     disabled:cursor-not-allowed
     hover:-translate-y-px active:translate-y-0 transition-all mt-15"
                     disabled={!isValid || resetPassword.isPending}>

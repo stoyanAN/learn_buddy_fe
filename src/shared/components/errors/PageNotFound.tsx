@@ -57,7 +57,7 @@ function PageNotFound() {
                     <button
                         onClick={() => navigate("/")}
                         className="px-5 py-2.5 rounded-[9px] bg-accent hover:bg-accent-bright
-              text-white text-sm font-medium border-none cursor-pointer
+              text-white text-sm font-medium border-none
               hover:-translate-y-px transition-all"
                     >
                         Go home
@@ -67,7 +67,7 @@ function PageNotFound() {
                         className="px-4 py-2.5 rounded-[9px]
               border border-border/20 hover:border-border/50
               bg-transparent text-secondary hover:text-primary
-              text-sm cursor-pointer transition-all
+              text-sm transition-all
               flex items-center gap-1.5"
                     >
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"

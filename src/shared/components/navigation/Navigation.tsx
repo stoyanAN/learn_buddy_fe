@@ -1,6 +1,6 @@
 import {NavigationMenu, NavigationMenuLink} from "@/components/ui/navigation-menu.tsx";
 import {useNavigate} from "react-router";
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 import {MAIN_PATHS} from "@/shared/constants/main-paths.const.ts";
 import logo from "@/assets/logo.svg";
 
@@ -34,7 +34,7 @@ function Navigation() {
                     Pricing
                 </NavigationMenuLink>
                 <NavigationMenuLink
-                    onClick={() => navigate(`../${MAIN_PATHS.AUTH}/${AUTH_PATHS.SIGN_IN}`, {relative: 'route'})}
+                    onClick={() => navigate(`../${MAIN_PATHS.AUTH}/${AUTH_NAVIGATION_PATHS.SIGN_IN}`, {relative: 'route'})}
                     className="rounded-sm
                     disabled:pointer-events-auto
     bg-accent hover:bg-accent-bright active:bg-accent-dim

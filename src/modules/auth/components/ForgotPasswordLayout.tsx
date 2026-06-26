@@ -22,7 +22,7 @@ export default function ForgotPasswordLayout() {
     }, [api])
 
 
-    return <div className="flex justify-center w-1/3 md:w-2/3">
+    return <div className="flex justify-center w-1/3 md:w-2/3 sm:w-3/4">
         <Carousel
             className="w-full"
             setApi={setApi}

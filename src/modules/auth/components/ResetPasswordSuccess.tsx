@@ -34,7 +34,7 @@ export default function ResetPasswordSuccess() {
                 </p>
 
                 <Button
-                    className="w-full mt-5 rounded-sm border-border/20 text-text-secondary hover:text-text-primary hover:bg-accent/15 cursor-pointer"
+                    className="w-full mt-5 rounded-sm border-border/20 text-text-secondary hover:text-text-primary hover:bg-accent/15"
                     onClick={() => navigate(`/${MAIN_PATHS.DASHBOARD}`)}>
                     Go to dashboard →
                 </Button>

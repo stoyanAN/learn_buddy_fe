@@ -1,4 +1,4 @@
-export const DASHBOARD_PATHS = {
+export const DASHBOARD_NAVIGATION_PATHS = {
     ROOT: 'dashboard',
     LIBRARY: 'library',
     SESSIONS: 'sessions',

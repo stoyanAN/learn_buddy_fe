@@ -1,5 +1,5 @@
 import {redirect} from "react-router"
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 import {authService} from "@/modules/auth/services/auth.service.ts";
 
 export async function resetPasswordLoader({request}: { request: Request }) {
@@ -8,13 +8,13 @@ export async function resetPasswordLoader({request}: { request: Request }) {
 
     // no token in URL at all
     if (!token) {
-        throw redirect(`../${AUTH_PATHS.FORGOT_PASSWORD}`)
+        throw redirect(`../${AUTH_NAVIGATION_PATHS.FORGOT_PASSWORD}`)
     }
 
     try {
         return await authService.verifyResetToken(token);
     } catch {
         // token invalid or expired — redirect to expired state
-        throw redirect(AUTH_PATHS.EXPIRED_PASSWORD_RESET_TOKEN)
+        throw redirect(AUTH_NAVIGATION_PATHS.EXPIRED_PASSWORD_RESET_TOKEN)
     }
 }

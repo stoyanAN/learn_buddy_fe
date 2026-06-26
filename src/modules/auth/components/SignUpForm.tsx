@@ -9,7 +9,7 @@ import {FormInputField} from "@/shared/components/FormInputField.tsx";
 import {Spinner} from "@/components/ui/spinner.tsx";
 import {Separator} from "@/components/ui/separator.tsx";
 import {useNavigate} from "react-router";
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 
 function SignUpForm() {
     const navigate = useNavigate();
@@ -35,8 +35,8 @@ function SignUpForm() {
     return (<div className="w-2/3 sm:max-w-md p-5">
         <h5 className="text-[22px] font-bold text-text-secondary tracking-tight mb-1.5">Welcome</h5>
         <div className="text-sm text-violet-200">Already have an account? <Button variant="link"
-                                                                                  className="text-accent hover:text-accent-bright cursor-pointer transition-colors px-1"
-                                                                                  onClick={() => navigate(`../${AUTH_PATHS.SIGN_IN}`)}>Sign
+                                                                                  className="text-accent hover:text-accent-bright transition-colors px-1"
+                                                                                  onClick={() => navigate(`../${AUTH_NAVIGATION_PATHS.SIGN_IN}`)}>Sign
             in</Button></div>
         <form id="signup-form" onSubmit={handleSubmit(handleUserSignUp)}>
             <FieldGroup>
@@ -97,7 +97,7 @@ function SignUpForm() {
                     className="w-full rounded-sm
                     disabled:pointer-events-auto
     bg-accent hover:bg-accent-bright active:bg-accent-dim
-    text-white text-sm font-medium border-none cursor-pointer
+    text-white text-sm font-medium border-none
     disabled:cursor-not-allowed
     hover:-translate-y-px active:translate-y-0 transition-all"
                     disabled={!isValid || signUpUser.isPending}>
@@ -109,9 +109,9 @@ function SignUpForm() {
             <Separator className="!w-auto mt-4 bg-border/[30%]"/>
             <div className="text-text-muted text-xs text-center">
                 By creating an account you agree to our <Button variant="link"
-                                                                className="text-xs p-0 cursor-pointer text-text-secondary">Terms
+                                                                className="text-xs p-0 text-text-secondary">Terms
                 of
-                service</Button> and <Button className="text-xs p-0 cursor-pointer text-text-secondary"
+                service</Button> and <Button className="text-xs p-0 text-text-secondary"
                                              variant="link">Privacy policy</Button>
             </div>
         </div>

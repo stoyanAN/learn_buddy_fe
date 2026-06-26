@@ -9,7 +9,7 @@ import {useSignIn} from "@/modules/auth/hooks/useSignIn.ts";
 import {Separator} from "@/components/ui/separator.tsx";
 import {FormInputField} from "@/shared/components/FormInputField.tsx";
 import {Link, useNavigate} from "react-router";
-import {AUTH_PATHS} from "@/pages/auth/paths.ts";
+import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 
 function SignInForm() {
     const navigate = useNavigate();
@@ -58,7 +58,7 @@ function SignInForm() {
                         <Link
                             className="text-accent hover:text-accent-bright cursor-pointer transition-colors px-1 text-xs focus-visible:ring-1"
                             to={{
-                                pathname: `../${AUTH_PATHS.FORGOT_PASSWORD}`
+                                pathname: `../${AUTH_NAVIGATION_PATHS.FORGOT_PASSWORD}`
                             }}
                         >Forgot
                             password?</Link>
@@ -81,7 +81,7 @@ function SignInForm() {
                     className="w-full rounded-sm
                     disabled:pointer-events-auto
     bg-accent hover:bg-accent-bright active:bg-accent-dim
-    text-white text-sm font-medium border-none cursor-pointer
+    text-white text-sm font-medium border-none
     disabled:cursor-not-allowed
     hover:-translate-y-px active:translate-y-0 transition-all"
                     disabled={!isValid || logUserIn.isPending}>
@@ -96,8 +96,8 @@ function SignInForm() {
                     className="inline-block text-xs text-text-muted w-max relative -left-1">Don't have an account?</span>
                 <Separator className="!w-auto"/>
             </div>
-            <Button variant="link" className="text-xs text-accent hover:text-accent-glow cursor-pointer"
-                    onClick={() => navigate(`../${AUTH_PATHS.SIGN_UP}`)}>Create a free
+            <Button variant="link" className="text-xs text-accent hover:text-accent-glow"
+                    onClick={() => navigate(`../${AUTH_NAVIGATION_PATHS.SIGN_UP}`)}>Create a free
                 account</Button>
         </div>
     </div>)
