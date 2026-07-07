@@ -1,5 +1,5 @@
 // modules/library/components/upload/UploadModal.tsx
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useState} from 'react';
 import {Dialog, DialogContent, DialogHeader, DialogTitle,} from '@/components/ui/dialog';
 import {UploadStepFileSelected} from './UploadStepFileSelected';
 import {UploadStepSessionChoice} from './UploadStepSessionChoice';
@@ -11,6 +11,7 @@ import {validateFile} from "@/shared/utils/file.utils.ts";
 import {useUploadPdf} from "@/modules/library/hooks/useUploadPdf.ts";
 import {useQueryClient} from "@tanstack/react-query";
 import {LIBRARY_REQUEST_KEYS} from "@/modules/library/constants/library-request-keys.const.ts";
+import {Upload} from "lucide-react";
 
 type ModalStep = 'select-file' | 'file-selected' | 'session-choice' | 'uploading' | 'done'
 
@@ -52,25 +53,19 @@ export function UploadModal({
     const [uploadProgress, setUploadProgress] = useState(0);
     const [uploadedFile, setUploadedFile] = useState<PdfFile | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(initialFile || null);
-    // const selectedFile = useMemo(() => initialFile, [initialFile]);
     const abortController = new AbortController();
-
-    useEffect(() => {
-        console.log(selectedFile, ' selected file ');
-    }, [selectedFile]);
+    const {mutate: uploadPdf, isPending} = useUploadPdf();
 
     const uploadStepLabel = [...UPLOAD_STEP_LABELS]
         .reverse()
         .find(s => uploadProgress >= s.threshold)?.label ?? '';
 
-    const {mutate: uploadPdf, isPending} = useUploadPdf();
 
     const handleFileSelection = useCallback((e) => {
         e.preventDefault();
         const file = e.target.files?.[0];
 
         console.log(file);
-
         if (!file) return;
         const error = validateFile(file);
 
@@ -82,7 +77,8 @@ export function UploadModal({
         setIsDuplicate(existingFiles.some(f => f.fileName === file!.name));
         setValidationError(null);
         setStep('file-selected');
-    }, [setSelectedFile, existingFiles]);
+    }, [existingFiles]);
+
 
     const handleSessionConfirm = () => {
         if (!selectedFile) return;
@@ -139,11 +135,17 @@ export function UploadModal({
                 </DialogHeader>
 
                 <div className="px-5 py-5">
-                    {!selectedFile && <input
-                        type="file"
-                        accept="application/pdf"
-                        onChange={handleFileSelection}
-                    />
+                    {!selectedFile && <label
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-border/30 text-secondary text-[13px] font-medium cursor-pointer transition-all duration-150 hover:border-border/50 hover:bg-accent/[4%] hover:text-primary">
+                        <Upload className="w-3.5 h-3.5" strokeWidth={2}/>
+                        Choose file
+                        <input
+                            type="file"
+                            accept="application/pdf"
+                            className="hidden"
+                            onChange={handleFileSelection}
+                        />
+                    </label>
                     }
                     {selectedFile && step === 'file-selected' && (
                         <UploadStepFileSelected

@@ -4,7 +4,7 @@ import {AUTH_NAVIGATION_PATHS} from "@/pages/auth/paths.ts";
 import {MAIN_PATHS} from "@/shared/constants/main-paths.const.ts";
 import logo from "@/assets/logo.svg";
 
-function Navigation() {
+export default function Navigation() {
     const navigate = useNavigate();
 
     return (
@@ -46,7 +46,5 @@ function Navigation() {
                 </NavigationMenuLink>
             </div>
         </NavigationMenu>
-    )
+    );
 }
-
-export default Navigation;

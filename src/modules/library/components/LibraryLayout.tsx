@@ -5,8 +5,8 @@ import {useLibraryView} from "@/modules/library/hooks/useLibraryView.ts";
 import type {PdfFile} from "@/modules/library/interfaces/pdf-file.interface.ts";
 import LibraryEmpty from "@/modules/library/components/LibraryEmpty.tsx";
 import {useState} from "react";
-import {LibraryDropzone} from "@/modules/library/components/LibraryDropzone.tsx";
 import {UploadModal} from "@/modules/library/components/UploadModal.tsx";
+import {LibraryDropzone} from "@/modules/library/components/LibraryDropzone.tsx";
 
 export default function LibraryLayout() {
     const {data: files = []} = useLibrary();
@@ -20,24 +20,24 @@ export default function LibraryLayout() {
         setSort,
         visibleFiles,
     } = useLibraryView(files);
-    const totalSizeBytes = files.reduce((acc, f) => acc + f.fileSize, 0)
+    const totalSizeBytes = files.reduce((acc, f) => acc + f.fileSize, 0);
 
 
     const handleFileOpen = (file: PdfFile) => {
 
-    }
+    };
 
     const handleDelete = (file: PdfFile) => {
 
-    }
+    };
 
     const onClose = () => {
         setDroppedFile(null);
         setIsDialogOpen(false);
-    }
+    };
 
     const onDone = (file: PdfFile) => {
-    }
+    };
 
     // const handleUploadClick = () => {
     //
@@ -45,13 +45,13 @@ export default function LibraryLayout() {
 
     const onUploadClick = () => {
         setIsDialogOpen(true);
-    }
+    };
 
     const handleFileDrop = (file: File) => {
         console.log(file);
-        setDroppedFile(file)  // 👈 store the file
-        onUploadClick()       // 👈 open the modal with file pre-loaded
-    }
+        setDroppedFile(file);  // 👈 store the file
+        onUploadClick();       // 👈 open the modal with file pre-loaded
+    };
 
     return <div className="flex flex-col h-full gap-2">
         <LibraryHeader onUploadClick={onUploadClick} viewMode={viewMode} search={search}
@@ -65,7 +65,8 @@ export default function LibraryLayout() {
                             onUploadClick={onUploadClick}/>
             : <LibraryEmpty onUploadClick={onUploadClick}/>}</LibraryDropzone>
 
-        <UploadModal open={isDialogOpen} existingFiles={files} initialFile={droppedFile} onClose={onClose}
-                     onDone={onDone}/>
-    </div>
+        {isDialogOpen &&
+            <UploadModal open={isDialogOpen} existingFiles={files} initialFile={droppedFile} onClose={onClose}
+                         onDone={onDone}/>}
+    </div>;
 }

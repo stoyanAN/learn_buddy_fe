@@ -18,5 +18,9 @@ export const authService = {
     verifyResetToken: (token: string): Promise<{
         valid: boolean
     }> => api.get(`${AUTH_API_URL.VERIFY_RESET_TOKEN}?token=${token}`).then(res => res.data),
-    logout: (): Promise<void> => api.post(`${AUTH_API_URL.LOGOUT}`).then(res => res.data),
+    logout: (): Promise<void> => api.post(AUTH_API_URL.LOGOUT).then(res => res.data),
+    getMeInfo: (): Promise<{
+        accessToken: string,
+        user: User
+    }> => api.get(AUTH_API_URL.GET_ME_INFO).then(res => res.data),
 } as const;
